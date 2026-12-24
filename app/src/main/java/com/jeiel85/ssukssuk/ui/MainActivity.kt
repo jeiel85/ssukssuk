@@ -148,7 +148,7 @@ private fun Play(growing: Growing, sound: Sound, soundOn: Boolean, setSound: () 
         for (s in made.slides) if (s.into >= 0) { ghosts += Ghost(s.size, shown[s.id] ?: spot(s.from), spot(s.to), false); shown.remove(s.id) }
         for ((id, cell, _) in made.grown) { shown[id] = spot(cell); pops[id] = -.55f }
         made.sown?.let { (id, cell, _) -> shown[id] = spot(cell); pops[id] = -.7f }
-        for (cell in made.swept) { val at = spot(cell); ghosts += Ghost(1, at, at + Offset(1.6f, -.5f), true) }
+        for (cell in made.swept) { val at = spot(cell); ghosts += Ghost(made.sweptSize, at, at + Offset(1.6f, -.5f), true) }
         // What the wind took is no longer on the patch: its picture is with the ghosts.
         shown.keys.retainAll((0 until patch.cells).map { growing.id(it) }.filter { it >= 0 }.toSet())
         if (made.swept.isNotEmpty()) winds++
@@ -258,8 +258,8 @@ private fun Play(growing: Growing, sound: Sound, soundOn: Boolean, setSound: () 
                 }
             }
         }
-        // On a wide screen the panel stays under the top bar, so the sound and album buttons can still be pressed.
-        AnimatedVisibility(finished, Modifier.align(if (wide) Alignment.CenterEnd else Alignment.BottomCenter).padding(top = if (wide) 104.dp else 0.dp).fillMaxWidth(if (wide) .42f else 1f), enter = slideInVertically { it / 2 } + fadeIn()) {
+        // On a wide screen the panel stays under the top bar, so the sound and album buttons can still be pressed; a window too low for both gives the panel all of its height.
+        AnimatedVisibility(finished, Modifier.align(if (wide) Alignment.CenterEnd else Alignment.BottomCenter).padding(top = if (wide && h / px >= 360) 104.dp else 0.dp).fillMaxWidth(if (wide) .42f else 1f), enter = slideInVertically { it / 2 } + fadeIn()) {
             Column(Modifier.verticalScroll(rememberScrollState()).background(sky.ground.copy(alpha = .9f)).padding(24.dp)) {
                 Text("${growing.count}번 밀어\n${GROWN[patch.goal]} 자랐어요", color = sky.ink, fontSize = 30.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
                 Text((if (growing.winds == 0) "바람 없이 키웠어요. " else "바람이 ${growing.winds}번 도와줬어요. ") + WORDS[patch.number % WORDS.size], Modifier.padding(top = 8.dp, bottom = 20.dp), color = sky.ink, fontSize = 16.sp)

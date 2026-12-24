@@ -8,9 +8,9 @@ class Slide(val id: Int, val size: Int, val from: Int, val to: Int, val into: In
 /**
  * What a push did: the [slides] of everything that was on the patch (also of what stayed where it was), the things [grown] by two meeting
  * (each as its new id, its cell and its size), the seed or sprout that came up ([sown]: id, cell, size), and, when nothing could move after that,
- * the cells the wind [swept] bare.
+ * the cells the wind [swept] bare and the size of the things it took from them ([sweptSize], 0 when it did not come).
  */
-class Pushed(val way: Int, val slides: List<Slide>, val grown: List<Triple<Int, Int, Int>>, val sown: Triple<Int, Int, Int>?, val swept: List<Int>)
+class Pushed(val way: Int, val slides: List<Slide>, val grown: List<Triple<Int, Int, Int>>, val sown: Triple<Int, Int, Int>?, val swept: List<Int>, val sweptSize: Int)
 
 /** One patch being played: the pushes made so far. [log] is an earlier [Growing.log]: one letter a push, u r d l. */
 class Growing(val patch: Patch, log: String = "") {
@@ -76,13 +76,14 @@ class Growing(val patch: Patch, log: String = "") {
         pushes.append(Patch.LETTERS[way])
         val sown = if (done) null else sow()
         // When the patch is full and no two neighbours are alike, the wind takes the smallest things, so that there is always a push to make.
-        val swept = ArrayList<Int>()
+        val swept = ArrayList<Int>(); var sweptSize = 0
         if (!done && (Patch.UP..Patch.LEFT).none { can(it) }) {
             winds++
             val least = size.filter { it in 1 until ROCK }.min()
+            sweptSize = least
             for (cell in size.indices) if (size[cell] == least) { size[cell] = 0; ids[cell] = -1; swept += cell }
         }
-        return Pushed(way, slides, grown, sown, swept)
+        return Pushed(way, slides, grown, sown, swept, sweptSize)
     }
 
     /** A seed, or now and then a sprout, comes up on an empty cell: which one follows from the patch and the pushes made, so the same pushes always give the same patch. */

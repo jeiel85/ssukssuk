@@ -60,7 +60,7 @@ class CoreTest {
                 // Then one seed or sprout on a cell that was empty, unless the patch was done; and the wind only when nothing could move.
                 val now = want.copyOf(); made.sown?.let { (_, cell, size) -> assertEquals(0, want[cell]); assertTrue(size in 1..2); now[cell] = size }
                 if (g.done) assertNull(made.sown) else assertNotNull(made.sown)
-                if (made.swept.isNotEmpty()) { val least = now.filter { it in 1 until rock }.min(); assertEquals(now.indices.filter { now[it] == least }, made.swept); for (cell in made.swept) now[cell] = 0 }
+                if (made.swept.isNotEmpty()) { val least = now.filter { it in 1 until rock }.min(); assertEquals(now.indices.filter { now[it] == least }, made.swept); assertEquals(least, made.sweptSize); for (cell in made.swept) now[cell] = 0 } else assertEquals(0, made.sweptSize)
                 assertArrayEquals("patch ${patch.number} after push $way", now, g.lying())
                 if (!g.done) assertTrue("nothing can move", (0..3).any { g.can(it) })
             }
