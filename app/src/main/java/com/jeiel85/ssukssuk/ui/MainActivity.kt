@@ -105,7 +105,6 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() { sound.release(); super.onDestroy() }
 }
 
-private val WORDS = listOf("작은 것이 모여 큰 것이 돼요.", "천천히 밀어도 자라요.", "막히면 바람이 도와줘요.", "오늘도 한 뼘 자랐어요.", "기다린 만큼 푸르러요.")
 private val PUSHES = listOf("위로 밀기", "오른쪽으로 밀기", "아래로 밀기", "왼쪽으로 밀기")
 private val GROWN = listOf("", "씨앗이", "새싹이", "잎이", "꽃봉오리가", "꽃이", "열매가", "나무가", "큰 나무가")
 
@@ -262,7 +261,7 @@ private fun Play(growing: Growing, sound: Sound, soundOn: Boolean, setSound: () 
         AnimatedVisibility(finished, Modifier.align(if (wide) Alignment.CenterEnd else Alignment.BottomCenter).padding(top = if (wide && h / px >= 360) 104.dp else 0.dp).fillMaxWidth(if (wide) .42f else 1f), enter = slideInVertically { it / 2 } + fadeIn()) {
             Column(Modifier.verticalScroll(rememberScrollState()).background(sky.ground.copy(alpha = .9f)).padding(24.dp)) {
                 Text("${growing.count}번 밀어\n${GROWN[patch.goal]} 자랐어요", color = sky.ink, fontSize = 30.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
-                Text((if (growing.winds == 0) "바람 없이 키웠어요. " else "바람이 ${growing.winds}번 도와줬어요. ") + WORDS[patch.number % WORDS.size], Modifier.padding(top = 8.dp, bottom = 20.dp), color = sky.ink, fontSize = 16.sp)
+                Text((if (growing.winds == 0) "바람 없이 키웠어요." else "바람이 ${growing.winds}번 도와줬어요."), Modifier.padding(top = 8.dp, bottom = 20.dp), color = sky.ink, fontSize = 16.sp)
                 Button(next, Modifier.widthIn(max = 360.dp).fillMaxWidth().height(56.dp), shape = RoundedCornerShape(28.dp), colors = ButtonDefaults.buttonColors(sky.ink, sky.ground)) { Text("다음 화단으로", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
             }
         }

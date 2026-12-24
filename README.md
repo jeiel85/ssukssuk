@@ -42,3 +42,8 @@ python tools/play.py <debug.apk> <release.apk> out   # 에뮬레이터에서 손
 ```
 
 `tools/play.py`는 낭독기에게 알려 주는 칸마다의 내용을 읽어, 쓸고 난 뒤 모든 것이 어디에 놓여야 하는지 스스로 따져 본 것과 견줍니다(새로 돋은 하나만 다름).
+
+## 그림
+
+- 앱 아이콘은 `art/icon-1024.png`(Codex 이미지 생성으로 그린 원본)를 `res/drawable-nodpi/ic_art.webp`로 맞춰 넣은 것입니다. 벡터 `ic_fg.xml`은 테마 아이콘(단색)용으로 남겨 두었습니다.
+- 게임 안의 그림은 코드로 그립니다(`ui/Draw.kt`).
